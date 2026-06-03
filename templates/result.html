@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Prediction Result</h1>
+        </header>
+
+        <div class="result-card">
+            <div class="result-text {% if prediction == 'Diabetic' %}diabetic{% else %}normal{% endif %}">
+                {% if prediction == 'Diabetic' %}
+                    <span class="emoji">⚠️</span>
+                {% else %}
+                    <span class="emoji">✅</span>
+                {% endif %}
+                <span class="text">{{ prediction }}</span>
+            </div>
+
+            <a href="/" class="back-btn">Predict Again</a>
+        </div>
+    </div>
+
+</body>
+</html>
